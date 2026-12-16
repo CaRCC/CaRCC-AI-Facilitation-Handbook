@@ -47,7 +47,7 @@ GLOSSARY_URL = "glossary/"
 GLOSSARY_PAGE = "glossary.md"
 
 # Glossary source file
-GLOSSARY_SOURCE = here("docs", "glossary.md")
+GLOSSARY_SOURCE = here("handbook", "glossary.md")
 
 # How many times each glossary term is marked on a page
 

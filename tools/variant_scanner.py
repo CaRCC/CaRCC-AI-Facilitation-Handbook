@@ -37,10 +37,10 @@ SCRIPT_NAME = Path(__file__).stem
 # SETTINGS
 
 # Folder containing the handbook Markdown pages
-DOCS_SOURCE = here("docs")
+DOCS_SOURCE = here("handbook")
 
 # Glossary source file
-GLOSSARY_SOURCE = here("docs", "glossary.md")
+GLOSSARY_SOURCE = here("handbook", "glossary.md")
 
 # Manually maintained term exceptions
 EXCEPTION_SOURCE = here("tools", "term_exceptions.txt")

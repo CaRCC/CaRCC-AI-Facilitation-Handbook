@@ -1,5 +1,10 @@
 site_name: The CaRCC AI Facilitation Handbook
 docs_dir: handbook
+watch:
+  - includes
+hooks:
+  - hooks/glossary_links.py
+  - hooks/glossary_index.py
 nav:
   - Authors & Acknowledgements: authors.md
   - Introduction: index.md
@@ -12,16 +17,28 @@ nav:
   - Results & Reporting: results-reporting.md
   - Cross-Cutting Considerations: cross-cutting.md
   - Appendix: appendix.md
+  - Glossary: glossary.md
   - Resources: resources.md
   - Contributing: contributing.md
 repo_url: https://github.com/CaRCC/CaRCC-AI-Facilitation-Handbook
 repo_name: CaRCC/CaRCC-AI-Facilitation-Handbook
 theme:
   name: material
+  features:
+    - content.tooltips
 markdown_extensions:
+  - abbr
+  - attr_list
   - footnotes
+  - pymdownx.snippets:
+      auto_append:
+        - includes/glossary_tooltips.md
 plugins:
   - search
   - bibtex:
       bib_file: refs.bib
       bib_by_default: true
+extra_css:
+  - stylesheets/style.css
+extra_javascript:
+  - javascripts/glossary_tooltips.js

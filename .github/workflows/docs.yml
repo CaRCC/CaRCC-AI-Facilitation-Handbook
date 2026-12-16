@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - handbook/**
+      - hooks/**
+      - includes/**
+      - tools/**
       - mkdocs.yaml
       - refs.bib
       - requirements.txt
@@ -26,5 +29,8 @@ jobs:
           python-version: "3.x"
 
       - run: pip install -r requirements.txt
+
+      # Regenerate the glossary's term variants and tooltips from the chapters
+      - run: python tools/update_terms.py
 
       - run: mkdocs gh-deploy --force --remote-name origin

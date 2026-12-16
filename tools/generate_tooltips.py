@@ -32,7 +32,7 @@ SCRIPT_NAME = Path(__file__).stem
 # SETTINGS
 
 # Glossary source file
-GLOSSARY_SOURCE = here("docs", "glossary.md")
+GLOSSARY_SOURCE = here("handbook", "glossary.md")
 
 # File containing term variants
 VARIANT_SOURCE = here("tools", "variant_terms.txt")
