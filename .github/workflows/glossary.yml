@@ -1,0 +1,40 @@
+name: Check glossary
+
+# Runs the glossary tools on each pull request and fails if they stop on an
+# error, or if the generated files differ from the committed ones (the
+# generation date aside), so a glossary problem shows before merging and the
+# committed files stay in step with the published handbook.
+
+on:
+  pull_request:
+    paths:
+      - handbook/**
+      - includes/**
+      - tools/**
+      - requirements.txt
+      - .github/workflows/glossary.yml
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - run: pip install -r requirements.txt
+
+      - run: python tools/update_terms.py
+
+      - name: Check the generated files are committed and current
+        run: |
+          if ! git diff --exit-code -I'^(# )?Generated: ' -- tools/variant_terms.txt includes/glossary_tooltips.md; then
+            echo "::error::The glossary's generated files are out of date: run python tools/update_terms.py and commit tools/variant_terms.txt and includes/glossary_tooltips.md."
+            exit 1
+          fi

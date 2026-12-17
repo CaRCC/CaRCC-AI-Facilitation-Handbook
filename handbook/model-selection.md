@@ -161,3 +161,4 @@ RCD resources become essential in several AI development and deployment phases:
 * Online Coursera - "[Deep Learning
   Specialization](https://www.coursera.org/specializations/deep-learning)" by
   Andrew Ng
+  

@@ -1,0 +1,9 @@
+# Variant Term Exceptions
+#
+# Manually maintained exceptions.
+# The first item in each line is the canonical term from glossary.md.
+# Pattern: Canonical term | variant | another variant
+#
+Epoch | Epochs | epoch | epochs
+Normalization | Normalize | normalize
+Mixed precision training | mixed-precision training

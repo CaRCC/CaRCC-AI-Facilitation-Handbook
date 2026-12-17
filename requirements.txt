@@ -1,3 +1,6 @@
 mkdocs
 mkdocs-material
 mkdocs-bibtex
+# The glossary's tools and MkDocs hooks
+herepath
+inflect

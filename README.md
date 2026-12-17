@@ -79,11 +79,55 @@ mkdocs serve
 ```
 
 Deploys to GitHub Pages are automatic: a push to `main` that touches the
-handbook content, `mkdocs.yaml`, `refs.bib`, or `requirements.txt` triggers
-[`.github/workflows/docs.yml`](.github/workflows/docs.yml), which runs
-`mkdocs gh-deploy --force`. To deploy manually (e.g. to preview a build
-before merging) run
+handbook content, the glossary's `hooks/`, `includes/` or `tools/`,
+`mkdocs.yaml`, `refs.bib`, or `requirements.txt` triggers
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml), which regenerates
+the glossary's tooltips (below) and runs `mkdocs gh-deploy --force`. To deploy
+manually (e.g. to preview a build before merging) run
 ```bash
 . ./.venv/bin/activate
+python tools/update_terms.py
 mkdocs gh-deploy --remote-name origin
 ```
+
+### Glossary
+
+The first mention of a glossary term on each page links to its entry on the
+[Glossary](handbook/glossary.md) page and shows a short tooltip on desktop.
+Within the glossary, definitions link to other terms the same way. The
+Glossary page is sorted, and its A–Z index built, when the site is built.
+
+- `handbook/glossary.md` holds every term (a `###` heading) and its
+  definition.
+- `tools/update_terms.py` runs `tools/variant_scanner.py`, which finds the
+  capitalization and plural forms of each term in the handbook (plus the forms
+  in `tools/term_exceptions.txt`) and writes `tools/variant_terms.txt`; then
+  `tools/generate_tooltips.py`, which writes `includes/glossary_tooltips.md`
+  from the first sentence of each definition.
+- `hooks/glossary_links.py` turns the tooltips into links, but not in
+  headings, table headers, existing links, or reference footnotes.
+  `hooks/glossary_index.py` sorts the glossary and builds its A–Z index.
+
+After editing the glossary or handbook chapters, regenerate the term variants
+and tooltips before previewing. (A tooltip must match the start of its
+definition for the term to link.)
+```bash
+. ./.venv/bin/activate
+python tools/update_terms.py
+mkdocs serve
+```
+
+The tools stop and say why when a term has a problem (a variant shared by two
+terms, a missing definition, a duplicate entry); fix the source and run them
+again.
+
+Commit the two regenerated files, `tools/variant_terms.txt` and
+`includes/glossary_tooltips.md`, with your change. A check on each pull request
+([`.github/workflows/glossary.yml`](.github/workflows/glossary.yml)) runs the
+tools and fails if they stop on an error or if their output differs from the
+committed files (the generation date aside), so a glossary problem shows before
+the pull request is merged, and the repository matches the published handbook.
+
+The glossary was developed by Laura Briggs in
+[lebriggs/carcc-ai-handbook-glossary-test](https://github.com/lebriggs/carcc-ai-handbook-glossary-test),
+whose README has the full design.
