@@ -108,8 +108,9 @@ Glossary page is sorted, and its A–Z index built, when the site is built.
   headings, table headers, existing links, or reference footnotes.
   `hooks/glossary_index.py` sorts the glossary and builds its A–Z index.
 
-After editing `glossary.md`, regenerate the tooltips before previewing: a
-tooltip must match the start of its definition for the term to link.
+After editing the glossary or handbook chapters, regenerate the term variants
+and tooltips before previewing. (A tooltip must match the start of its
+definition for the term to link.)
 ```bash
 . ./.venv/bin/activate
 python tools/update_terms.py
@@ -118,6 +119,15 @@ mkdocs serve
 
 The tools stop and say why when a term has a problem (a variant shared by two
 terms, a missing definition, a duplicate entry); fix the source and run them
-again. The glossary was developed by Laura Briggs in
+again.
+
+Commit the two regenerated files, `tools/variant_terms.txt` and
+`includes/glossary_tooltips.md`, with your change. A check on each pull request
+([`.github/workflows/glossary.yml`](.github/workflows/glossary.yml)) runs the
+tools and fails if they stop on an error or if their output differs from the
+committed files (the generation date aside), so a glossary problem shows before
+the pull request is merged, and the repository matches the published handbook.
+
+The glossary was developed by Laura Briggs in
 [lebriggs/carcc-ai-handbook-glossary-test](https://github.com/lebriggs/carcc-ai-handbook-glossary-test),
 whose README has the full design.
