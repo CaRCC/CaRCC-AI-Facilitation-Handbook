@@ -11,6 +11,7 @@ nav:
   - Model Application: model-application.md
   - Results & Reporting: results-reporting.md
   - Cross-Cutting Considerations: cross-cutting.md
+  - Appendix: appendix.md
   - Resources: resources.md
   - Contributing: contributing.md
 repo_url: https://github.com/CaRCC/CaRCC-AI-Facilitation-Handbook
